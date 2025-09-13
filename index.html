@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bayzu premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #0a0a2a;
+            color: #fff;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 10px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 5px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 10px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: rgba(7, 7, 35, 0.8);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(102, 51, 255, 0.5);
+            border: 1px solid #4d4dff;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #ff33cc;
+            text-shadow: 0 0 10px #ff33cc, 0 0 20px #ff33cc;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #4dffff;
+            margin-bottom: 20px;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .product {
+            background: rgba(7, 7, 35, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(102, 51, 255, 0.5);
+            border: 1px solid #4d4dff;
+            transition: transform 0.3s ease;
+        }
+        
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(102, 51, 255, 0.8);
+        }
+        
+        .product-title {
+            color: #ffcc00;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 0 0 5px #ffcc00;
+        }
+        
+        .product-features {
+            list-style-type: none;
+            margin: 15px 0;
+        }
+        
+        .product-features li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #4d4dff;
+            color: #e6e6ff;
+        }
+        
+        .price {
+            font-size: 1.3rem;
+            color: #00ff99;
+            margin: 15px 0;
+            text-shadow: 0 0 5px #00ff99;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .available {
+            background-color: #00cc66;
+            color: #003314;
+        }
+        
+        .risk {
+            background-color: #ffcc00;
+            color: #663300;
+        }
+        
+        .buy-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #ff33cc, #9966ff);
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        
+        .buy-btn:hover {
+            background: linear-gradient(135deg, #ff66cc, #cc99ff);
+            box-shadow: 0 0 15px rgba(255, 102, 204, 0.7);
+        }
+        
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #4d4dff, transparent);
+            margin: 15px 0;
+        }
+        
+        .whatsapp-channel {
+            text-align: center;
+            padding: 30px;
+            background: rgba(7, 7, 35, 0.8);
+            border-radius: 15px;
+            margin-top: 40px;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.5);
+            border: 1px solid #25d366;
+        }
+        
+        .whatsapp-channel h2 {
+            color: #25d366;
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px #25d366;
+        }
+        
+        .channel-link {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #25d366;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .channel-link:hover {
+            background: #128C7E;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.7);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: #9999ff;
+        }
+        
+        @media (max-width: 768px) {
+            .products {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>GALAXY PREMIUM PRODUCTS</h1>
+            <p class="subtitle">Dapatkan Akses Premium dengan Harga Terjangkau</p>
+        </header>
+        
+        <div class="products">
+            <!-- Produk 1: YouTube Premium -->
+            <div class="product">
+                <h2 class="product-title">▶️ PAKET YOUTUBE PREMIUM ▶️</h2>
+                <div class="divider"></div>
+                <ul class="product-features">
+                    <li><strong>[ 1 BULAN ]</strong></li>
+                    <li>📺 Harga: Rp 3.500</li>
+                    <li>✨ Fitur: No Ads + Background Play</li>
+                    <li class="status available">✅ Tersedia</li>
+                </ul>
+                <div class="divider"></div>
+                <ul class="product-features">
+                    <li><strong>[ 3 BULAN - NO GARANSI ]</strong></li>
+                    <li>📺 Harga: Rp 16.500</li>
+                    <li>✨ Fitur: Ekonomis + Risiko Tinggi</li>
+                    <li class="status risk">⚠️ Tersedia</li>
+                </ul>
+                <div class="divider"></div>
+                <ul class="product-features">
+                    <li><strong>[ 3 BULAN - GARANSI ]</strong></li>
+                    <li>📺 Harga: Rp 26.300</li>
+                    <li>✨ Fitur: Aman + Replacement</li>
+                    <li class="status available">✅ Tersedia</li>
+                </ul>
+                <div class="divider"></div>
+                <ul class="product-features">
+                    <li>📦 Pengiriman: INSTANT</li>
+                    <li>⏳ Proses: 3-5 Menit</li>
+                    <li>💬 Order: Ketik "YTB + PAKET"</li>
+                </ul>
+                <a href="https://wa.me/6283109105308?text=Saya%20ingin%20membeli%20PAKET%20YOUTUBE%20PREMIUM" class="buy-btn">
+                    <i class="fab fa-whatsapp"></i> BELI SEKARANG
+                </a>
+            </div>
+            
+            <!-- Produk 2: Spotify Premium -->
+            <div class="product">
+                <h2 class="product-title">🎵 PAKET SPOTIFY PREMIUM 🎵</h2>
+                <div class="divider"></div>
+                <ul class="product-features">
+                    <li><strong>[ PINDAH PLAYLIST ]</strong></li>
+                    <li>📀 Harga: Rp 400</li>
+                    <li>✨ Fitur: Pindahkan Lagu Anda</li>
+                    <li class="status available">✅ Tersedia</li>
+                </ul>
+                <div class="divider"></div>
+                <ul class="product-features">
+                    <li><strong>[ 1 BULAN PREMIUM ]</strong></li>
+                    <li>📀 Harga: Rp 12.000</li>
+                    <li>✨ Fitur: Full Access + No Ads</li>
+                    <li class="status available">✅ Tersedia</li>
+                </ul>
+                <div class="divider"></div>
+                <ul class="product-features">
+                    <li>📦 Pengiriman: INSTANT</li>
+                    <li>⏳ Proses: 3-5 Menit</li>
+                    <li>💬 Order: Ketik "SPOTIFY + PAKET"</li>
+                </ul>
+                <a href="https://wa.me/6283109105308?text=Saya%20ingin%20membeli%20PAKET%20SPOTIFY%20PREMIUM" class="buy-btn">
+                    <i class="fab fa-whatsapp"></i> BELI SEKARANG
+                </a>
+            </div>
+            
+            <!-- Produk 3: Capcut Pro -->
+            <div class="product">
+                <h2 class="product-title">✂️ PAKET CAPCUT PRO ✂️</h2>
+                <div class="divider"></div>
+                <ul class="product-features">
+                    <li><strong>[ SHARING - 7 HARI ]</strong></li>
+                    <li>🎬 Harga: Rp 4.000</li>
+                    <li>✨ Fitur: Akses Bergantung</li>
+                    <li class="status available">🔑 Tersedia</li>
+                </ul>
+                <div class="divider"></div>
+                <ul class="product-features">
+                    <li><strong>[ PRIVATE - 7 HARI ]</strong></li>
+                    <li>🎬 Harga: Rp 6.000</li>
+                    <li>✨ Fitur: Akses Privat Full</li>
+                    <li class="status available">🔑 Tersedia</li>
+                </ul>
+                <div class="divider"></div>
+                <ul class="product-features">
+                    <li><strong>[ SHARING - 1 BULAN ]</strong></li>
+                    <li>🎬 Harga: Rp 11.000</li>
+                    <li>✨ Fitur: Akses Bergantung</li>
+                    <li class="status available">🔑 Tersedia</li>
+                </ul>
+                <div class="divider"></div>
+                <ul class="product-features">
+                    <li><strong>[ PRIVATE - 1 BULAN ]</strong></li>
+                    <li>🎬 Harga: Rp 20.000</li>
+                    <li>✨ Fitur: Akses Privat Full</li>
+                    <li class="status available">🔑 Tersedia</li>
+                </ul>
+                <div class="divider"></div>
+                <ul class="product-features">
+                    <li>📦 Pengiriman: MANUAL - INSTANT</li>
+                    <li>⏳ Proses: 5-15 Menit</li>
+                    <li>💬 Order: Ketik "CAPCUT + PAKET"</li>
+                </ul>
+                <a href="https://wa.me/6283109105308?text=Saya%20ingin%20membeli%20PAKET%20CAPCUT%20PRO" class="buy-btn">
+                    <i class="fab fa-whatsapp"></i> BELI SEKARANG
+                </a>
+            </div>
+            
+            <!-- Produk 4: Canva Pro -->
+            <div class="product">
+                <h2 class="product-title">🎨 PAKET CANVA PRO 🎨</h2>
+                <div class="divider"></div>
+                <ul class="product-features">
+                    <li><strong>[ 1 BULAN ]</strong></li>
+                    <li>✨ Harga: Rp 1.000</li>
+                    <li>📂 Fitur: Full Access</li>
+                    <li class="status available">⚡ Tersedia</li>
+                </ul>
+                <div class="divider"></div>
+                <ul class="product-features">
+                    <li><strong>[ 2 BULAN ]</strong></li>
+                    <li>✨ Harga: Rp 1.500</li>
+                    <li>📂 Fitur: Premium Features</li>
+                    <li class="status available">⚡ Tersedia</li>
+                </ul>
+                <div class="divider"></div>
+                <ul class="product-features">
+                    <li><strong>[ 1 TAHUN ]</strong></li>
+                    <li>✨ Harga: Rp 9.000</li>
+                    <li>📂 Fitur: All Access + Stock</li>
+                    <li class="status available">⚡ Tersedia</li>
+                </ul>
+                <div class="divider"></div>
+                <ul class="product-features">
+                    <li>📦 Pengiriman: MANUAL - INSTANT</li>
+                    <li>⏳ Proses: 5-30 Menit</li>
+                    <li>💬 Order: Ketik "CANVA + PAKET"</li>
+                </ul>
+                <a href="https://wa.me/6283109105308?text=Saya%20ingin%20membeli%20PAKET%20CANVA%20PRO" class="buy-btn">
+                    <i class="fab fa-whatsapp"></i> BELI SEKARANG
+                </a>
+            </div>
+            
+            <!-- Produk 5: Alight Motion -->
+            <div class="product">
+                <h2 class="product-title">✨ PAKET LANGANAN ALIGHT MOTION ✨</h2>
+                <div class="divider"></div>
+                <ul class="product-features">
+                    <li><strong>[ 2 TAHUN ]</strong></li>
+                    <li>➤ Harga: Rp 2.000</li>
+                    <li>➤ Fitur: Full Access</li>
+                    <li>➤ Berlaku: Instant</li>
+                    <li class="status available">➤ Tersedia</li>
+                </ul>
+                <div class="divider"></div>
+                <ul class="product-features">
+                    <li>📦 Pengiriman: MANUAL</li>
+                    <li>⏳ Proses: MAX 10 Menit</li>
+                    <li>💬 Order: Ketik "PAKET 2 TAHUN"</li>
+                </ul>
+                <a href="https://wa.me/6283109105308?text=Saya%20ingin%20membeli%20PAKET%20ALIGHT%20MOTION" class="buy-btn">
+                    <i class="fab fa-whatsapp"></i> BELI SEKARANG
+                </a>
+            </div>
+        </div>
+        
+        <div class="whatsapp-channel">
+            <h2>ikuti saluran testimoni</h2>
+            <p>info promo dan testimoni </p>
+            <a href="https://whatsapp.com/channel/0029Vb6uAHMHFxOwK5rL5Y1X" class="https://whatsapp.com/channel/0029Vb6uAHMHFxOwK5rL5Y1X">
+                <i class="fab fa-whatsapp"></i> FOLLOW CHANNEL WHATSAPP
+            </a>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 bayzu Premium Products. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+  </html>
